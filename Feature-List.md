@@ -4,7 +4,7 @@
 * Users can sign up, log in, and log out.
 * Users can use a demo login to try the site.
 * Users can use some features without logging in (view homes, search/filter homes, view reviews).
-## 2. Homes
+## 2. Listings
 * Logged in users can create a listing for their home.
 * Logged in users can edit and delete their listing.
 * Other users can view the user's listing.
