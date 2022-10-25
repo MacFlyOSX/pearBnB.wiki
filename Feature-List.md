@@ -11,7 +11,7 @@
 ## 3. Home Types
 * Upon creation of a home listing, logged in users must select at least 1 'Home Type' for their listing.
 * Users can filter their search of listings based on 'Home Type'.
-##4. Reviews
+## 4. Reviews
 * Logged in users can write reviews for home listings that they do not own.
 * Logged in users can edit and delete their own reviews.
 * Users can view reviews on specific listing page.
