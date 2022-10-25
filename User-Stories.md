@@ -1,5 +1,5 @@
-# User Authentication
-
+# Main Features
+## User Authentication
 ### Sign Up
 As an unregistered and unauthorized user, I want to be able to sign up for the pearBnB via a sign-up form.
 
@@ -26,11 +26,13 @@ As a logged in user, I want the ability to log out via an "easy to find" log out
 * While on any page of the site: 
   * I can log out of my account and be redirected to the home page, so that I can easily log out to keep my information secure.
 
-# Listings
+## Listings
 ### Create Listings
 As a logged in user, I want to be able to create a new Listing. 
 * When I'm on the page to create a listing: 
   * I can create a new listing, so that I can showcase my listing and make it available for users to book a stay and leave a review.
+As a logged in user, I want to be able to post a new Image related to my Listing. 
+* If I’m the owner of the Listing, I want to be able to post a new Image for my Listing. 
 
 ### Read Listings
 As a user, I want to be able to view the various listings around me 
@@ -48,13 +50,16 @@ As a logged in user and listing owner, I want to be able to edit my Listings.
 As a logged in user and listing owner, I want to be able to delete my Listings. 
 * When I'm on my specific listing's page or on my user page: 
   * I can click "Delete" to permanently delete my Listing, so that the Listing is no longer visible on pearBnB.
+As a logged in user, I want to be able to delete an Image related to my Listing. 
+* If I’m the owner of the Listing, I want to be able to delete an Image for my Listing. 
 
-# Reviews
+## Reviews
 ### Create Review
 As a logged in user, I want to be able to create a new Review for a Listing. 
 * When I'm on the page to write a review: 
   * I can write and submit a new Review, so that I can share my opinions and experiences with others.
-
+As a logged in user, I want to be able to post a new Image related to my Review. 
+* If I'm not the owner of the Listing and have posted a Review, I want to be able to post a new Image for my Review.
 ### Read Reviews
 As a user, I want to be able to view a selection of the most recent Reviews and their associated Review Images for a given Listing. 
 * When I'm on the specific listing's page: 
@@ -69,8 +74,50 @@ As a logged in user, I want to be able to edit my Reviews anywhere that that Rev
 As a logged in user, I want to be able to delete my Reviews. 
 * When I'm on the specific listing's page or on my user page:   
   * I can click "Delete" to permanently delete a Review I have posted, so that when I realize I shouldn't have publicly said something, I can easily remove it.
+As a logged in user, I want to be able to delete an Image related to my Review. 
+* If I'm not the owner of the Listing and have posted a Review, I want to be able to delete an Image for my Review.
 
-# Home Types
+
+## Bookings
+### Create Bookings
+As a logged in user, I want to be able to book a reservation for a Listing. 
+* When I'm on the specific listing's page:   
+  * I can input my intended dates and reserve the listing for those dates (if availability allows).
+
+### Read Images
+As a logged in user, I want to be able to view the bookings for my Listings. 
+* When I'm on my user page: 
+  * I can view the bookings for my Listings, so that I can keep track of when my listing is being rented. 
+
+### Delete Bookings
+As a logged in user, I want to be able to cancel a Booking if I am not longer able to go on this trip. 
+* If I have made a Booking reservation, I want to be able to delete my Booking.
+
+## Wishlists
+### Create Wishlists
+As a logged in user, I want to be able to create a Wishlist to store listings that interest me for a specific trip/location. 
+* When I'm on a specific listing's page or on the homepage: 
+  * I can click the ❤️ button and be able to saved this listing to one of my wishlists.
+
+### Read Wishlists
+As a logged in user, I want to be able to view my Wishlists and view the Bookings saved within each Wishlist. 
+* When I'm on my user page:
+  * I can view my Wishlists and click into one to view the Bookings saved in that specific Wishlist.
+
+### Edit Wishlists
+As a logged in user, I want to be able to edit my Wishlists and edit the Bookings saved within each Wishlist. 
+* When I'm on my user page:
+  * I can edit my Wishlists' names and click into one to edit (delete) the Bookings saved in that specific Wishlist.
+
+
+### Delete Wishlists
+As a logged in user, I want to be able to delete my Wishlists. 
+* When I'm on my user page:
+  * I can delete any of my Wishlists with a simple click of a button.
+
+
+# Bonus Features
+## Home Types
 ### Add Home Types
 As a logged in user, I want the ability to add Home Types to my listing to make my listing easier to search for for users. 
 * When I'm creating a listing, on my specific listing's page, or on my user page: 
@@ -80,22 +127,3 @@ As a logged in user, I want the ability to add Home Types to my listing to make 
 As a user, I want to be able to view a selection of listings for my filter of Home Type. 
 * When I'm on the homepage: 
   * I can view all of the listings from the filter results, so that I can see the listings that are relevant to my interests. 
-
-# Images
-### Create Image
-As a logged in user, I want to be able to post a new Image related to my Listing or my Review. 
-* If I’m the owner of the Listing, I want to be able to post a new Image for my Listing. 
-* If I'm not the owner of the Listing and have posted a Review, I want to be able to post a new Image for my Review.
-
-### Read Images
-As a user, I want to be able to view the images associated with a Listing, as well as the images for the Reviews for that Listing. 
-* When I'm on the specific listing's page: 
-  * I can view the images for the Listing posted by the owner, so that I can get a better idea of this listing. 
-  * I can view the images for the Reviews posted, so that I can see the experiences of other business patrons.
-* When I'm on the homepage:
-  * I can view the images for each Listing, so that I can see what I like and what I don't.
-
-### Delete Images
-As a logged in user, I want to be able to delete an Image related to my Listing or my Review. 
-* If I’m the owner of the Listing, I want to be able to delete an Image for my Listing. 
-* If I'm not the owner of the Listing and have posted a Review, I want to be able to delete an Image for my Review.
