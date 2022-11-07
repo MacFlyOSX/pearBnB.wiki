@@ -221,16 +221,16 @@ user's information.
     }
     ```
 
-## SPOTS
+## LISTINGS
 
-### Get all Spots
+### Get all Listings
 
-Returns all the spots.
+Returns all the listings.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots
+  * URL: /api/listings
   * Body: none
 
 * Successful Response
@@ -241,7 +241,7 @@ Returns all the spots.
 
     ```json
     {
-      "Spots": [
+      "Listings": [
         {
           "id": 1,
           "ownerId": 1,
@@ -263,14 +263,14 @@ Returns all the spots.
     }
     ```
 
-### Get all Spots owned by the Current User
+### Get all Listings owned by the Current User
 
-Returns all the spots owned (created) by the current user.
+Returns all the listings owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/spots/current
+  * URL: /api/listings/current
   * Body: none
 
 * Successful Response
@@ -281,7 +281,7 @@ Returns all the spots owned (created) by the current user.
 
     ```json
     {
-      "Spots": [
+      "Listings": [
         {
           "id": 1,
           "ownerId": 1,
@@ -303,14 +303,14 @@ Returns all the spots owned (created) by the current user.
     }
     ```
 
-### Get details of a Spot from an id
+### Get details of a Listings from an id
 
-Returns the details of a spot specified by its id.
+Returns the details of a listing specified by its id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId
+  * URL: /api/listings/:listingId
   * Body: none
 
 * Successful Response
@@ -336,7 +336,7 @@ Returns the details of a spot specified by its id.
       "updatedAt": "2021-11-19 20:39:36" ,
       "numReviews": 5,
       "avgStarRating": 4.5,
-      "SpotImages": [
+      "ListingImages": [
         {
           "id": 1,
           "url": "image url",
@@ -356,7 +356,7 @@ Returns the details of a spot specified by its id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -364,19 +364,19 @@ Returns the details of a spot specified by its id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Listing couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Spot
+### Create a Listing
 
-Creates and returns a new spot.
+Creates and returns a new listing.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots
+  * URL: /api/listings
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -443,62 +443,15 @@ Creates and returns a new spot.
     }
     ```
 
-### Add an Image to a Spot based on the Spot's id
+### Edit a Listing
 
-Create and return a new image for a spot specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/spots/:spotId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "url": "image url",
-      "preview": true
-    }
-    ```
-
-* Error response: Couldn't find a Spot with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Spot couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Edit a Spot
-
-Updates and returns an existing spot.
+Updates and returns an existing listing.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Listing must belong to the current user
 * Request
   * Method: PUT
-  * URL: /api/spots/:spotId
+  * URL: /api/listings/:listingId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -565,7 +518,7 @@ Updates and returns an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -573,20 +526,20 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Listing couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Delete a Spot
+### Delete a Listing
 
-Deletes an existing spot.
+Deletes an existing listing.
 
 * Require Authentication: true
-* Require proper authorization: Spot must belong to the current user
+* Require proper authorization: Listing must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/spots/:spotId
+  * URL: /api/listings/:listingId
   * Body: none
 
 * Successful Response
@@ -602,7 +555,7 @@ Deletes an existing spot.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -610,7 +563,7 @@ Deletes an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Listing couldn't be found",
       "statusCode": 404
     }
     ```
@@ -639,8 +592,8 @@ Returns all the reviews written by the current user.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "listingId": 1,
+          "review": "This was an awesome listing!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
@@ -649,7 +602,7 @@ Returns all the reviews written by the current user.
             "firstName": "John",
             "lastName": "Smith"
           },
-          "Spot": {
+          "Listing": {
             "id": 1,
             "ownerId": 1,
             "address": "123 Disney Lane",
@@ -673,14 +626,14 @@ Returns all the reviews written by the current user.
     }
     ```
 
-### Get all Reviews by a Spot's id
+### Get all Reviews by a Listing's id
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a listing specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/listings/:listingId/reviews
   * Body: none
 
 * Successful Response
@@ -695,8 +648,8 @@ Returns all the reviews that belong to a spot specified by id.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "listingId": 1,
+          "review": "This was an awesome listing!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
@@ -716,7 +669,7 @@ Returns all the reviews that belong to a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -724,26 +677,26 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Listing couldn't be found",
       "statusCode": 404
     }
     ```
 
-### Create a Review for a Spot based on the Spot's id
+### Create a Review for a Listing based on the Listing's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new review for a listing specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/spots/:spotId/reviews
+  * URL: /api/listings/:listingId/reviews
   * Headers:
     * Content-Type: application/json
   * Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome listing!",
       "stars": 5,
     }
     ```
@@ -758,8 +711,8 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "listingId": 1,
+      "review": "This was an awesome listing!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
@@ -783,7 +736,7 @@ Create and return a new review for a spot specified by id.
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Listing with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -791,12 +744,12 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Listing couldn't be found",
       "statusCode": 404
     }
     ```
 
-* Error response: Review from the current user already exists for the Spot
+* Error response: Review from the current user already exists for the Listing
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -804,7 +757,7 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "User already has a review for this spot",
+      "message": "User already has a review for this listing",
       "statusCode": 403
     }
     ```
@@ -883,7 +836,7 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome listing!",
       "stars": 5,
     }
     ```
@@ -898,8 +851,8 @@ Update and return an existing review.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "listingId": 1,
+      "review": "This was an awesome listing!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
